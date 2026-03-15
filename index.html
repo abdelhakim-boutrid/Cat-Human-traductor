@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeowTranslator 🐱 — Parlez avec votre chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grain"></div>
+
+  <header>
+    <div class="logo">
+      <span class="paw">🐾</span>
+      <span class="logo-text">MeowTranslator</span>
+    </div>
+    <p class="tagline">Enfin comprendre votre chat — et vous faire comprendre</p>
+  </header>
+
+  <main>
+    <!-- Direction toggle -->
+    <div class="direction-bar">
+      <button class="dir-btn active" id="btn-human" onclick="setMode('human-to-cat')">
+        <span class="icon">🧑</span> Humain → Chat
+      </button>
+      <div class="arrow-toggle" id="arrow">⇄</div>
+      <button class="dir-btn" id="btn-cat" onclick="setMode('cat-to-human')">
+        <span class="icon">🐱</span> Chat → Humain
+      </button>
+    </div>
+
+    <!-- Main translation card -->
+    <div class="card">
+      <div class="panel left-panel">
+        <label class="panel-label" id="input-label">Ce que vous voulez dire</label>
+        <textarea
+          id="input-text"
+          placeholder="Tapez ici ce que vous voulez dire à votre chat..."
+          oninput="autoResize(this)"
+        ></textarea>
+        <div class="char-count"><span id="char-count">0</span> caractères</div>
+      </div>
+
+      <div class="divider">
+        <button class="translate-btn" id="translate-btn" onclick="translate()">
+          <span class="btn-text">Traduire</span>
+          <span class="btn-icon">✦</span>
+        </button>
+      </div>
+
+      <div class="panel right-panel">
+        <label class="panel-label" id="output-label">Traduction chat</label>
+        <div class="output-area" id="output-area">
+          <span class="placeholder-text">La traduction apparaîtra ici…</span>
+        </div>
+        <button class="copy-btn" id="copy-btn" onclick="copyOutput()" style="display:none">
+          📋 Copier
+        </button>
+      </div>
+    </div>
+
+    <!-- Tip section -->
+    <div class="tip-bar" id="tip-bar" style="display:none">
+      <span class="tip-icon">💡</span>
+      <span id="tip-text"></span>
+    </div>
+
+    <!-- Examples -->
+    <div class="examples-section">
+      <h3 class="examples-title">Essayez ces exemples</h3>
+      <div class="examples-grid" id="examples-grid">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+
+    <!-- API Key setup -->
+    <details class="api-setup">
+      <summary>⚙️ Configuration clé API Anthropic</summary>
+      <div class="api-body">
+        <p>Cette application utilise l'API Claude d'Anthropic pour les traductions. Entrez votre clé API ci-dessous.</p>
+        <div class="api-input-row">
+          <input type="password" id="api-key-input" placeholder="sk-ant-..." />
+          <button onclick="saveKey()">Enregistrer</button>
+        </div>
+        <p class="api-note">🔒 La clé est stockée uniquement dans votre navigateur (localStorage). Elle n'est jamais envoyée ailleurs que directement à l'API Anthropic.</p>
+        <p class="api-note">Obtenez une clé gratuite sur <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></p>
+      </div>
+    </details>
+  </main>
+
+  <footer>
+    <p>Fait avec ❤️ et beaucoup de ronronnements · <a href="https://github.com/votre-username/meow-translator" target="_blank">GitHub</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
